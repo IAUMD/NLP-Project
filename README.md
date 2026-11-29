@@ -24,8 +24,9 @@ Place it at `data/spam_message_test.csv`:
 
 ### Run the notebook
 
-Open `demo.ipynb` and run all cells. The notebook auto-downloads
-`mshenoda/roberta-spam` (~500 MB) from Hugging Face on first run.
+Open `group4-project.ipynb` and run all cells. The notebook
+auto-downloads `mshenoda/roberta-spam` (~500 MB) from Hugging Face on
+first run.
 
 ---
 
@@ -66,7 +67,7 @@ Both CSVs use the same `text` / `label` schema as the test CSV.
 
 ### Enable training
 
-In `demo.ipynb`, set:
+In `group4-project.ipynb`, find **Section 2** and set:
 
 ```python
 TRAIN = True
@@ -86,7 +87,7 @@ conda create -n spam-detector python=3.10 -y
 conda activate spam-detector
 conda install pytorch cpuonly -c pytorch -y
 pip install transformers pandas numpy matplotlib tqdm jupyter seaborn
-jupyter notebook demo.ipynb
+jupyter notebook group4-project.ipynb
 ```
 
 ### Option B — VS Code
@@ -107,8 +108,8 @@ jupyter notebook demo.ipynb
    python -m ipykernel install --user --name=spam-detector
    ```
 
-4. Open `demo.ipynb`, click **Select Kernel** (top-right), and choose
-   `spam-detector`.
+4. Open `group4-project.ipynb`, click **Select Kernel** (top-right),
+   and choose `spam-detector`.
 
 ---
 
@@ -116,7 +117,7 @@ jupyter notebook demo.ipynb
 
 ```
 .
-├── demo.ipynb                    # Main notebook (self-contained)
+├── group4-project.ipynb          # Main notebook (self-contained)
 ├── data/
 │   └── spam_message_test.csv     # Required for evaluation
 ├── spam_message_train.csv.gz     # Optional — for training
@@ -134,7 +135,7 @@ jupyter notebook demo.ipynb
 | Section | Purpose |
 |---------|---------|
 | 1. Dependencies & Setup | Imports, utilities, `SpamMessageDataset`, `SpamMessageDetector` |
-| 2. Training (Optional)  | Toggle `TRAIN=True` to fine-tune RoBERTa |
+| 2. Training (Optional)  | Toggle `TRAIN=True` to fine-tune RoBERTa on `roberta-base` |
 | 3. Evaluation           | Runs `evaluate()` on `data/spam_message_test.csv` |
 | 4. Single-Message Test  | Four handcrafted examples (ham, leetspeak, conversational, promo) |
 | 5. Batch Processing     | Passes `list[str]` to `detect()` |
