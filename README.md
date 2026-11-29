@@ -32,38 +32,44 @@ first run.
 
 ## 2. Full Setup (Train Your Own Model)
 
-### Download the training archives
+### Download the training files
 
 Place at repo root:
 
 ```
-spam_message_train.csv.gz
-spam_message_val.csv.gz
+spam_message_train.csv.gz    # compressed
+spam_message_val.csv         # already decompressed
 ```
 
-### Decompress
+### Decompress the training CSV
 
 **Linux / macOS:**
 ```bash
-gunzip spam_message_train.csv.gz spam_message_val.csv.gz
+gunzip spam_message_train.csv.gz
 ```
 
 **Windows (PowerShell):**
 ```powershell
 7z x spam_message_train.csv.gz
-7z x spam_message_val.csv.gz
 # or: tar -xzf spam_message_train.csv.gz
 ```
 
 **Python (cross-platform):**
 ```python
 import gzip, shutil
-for name in ["spam_message_train", "spam_message_val"]:
-    with gzip.open(f"{name}.csv.gz", "rb") as f_in, open(f"{name}.csv", "wb") as f_out:
-        shutil.copyfileobj(f_in, f_out)
+with gzip.open("spam_message_train.csv.gz", "rb") as f_in, \
+     open("spam_message_train.csv", "wb") as f_out:
+    shutil.copyfileobj(f_in, f_out)
 ```
 
-Both CSVs use the same `text` / `label` schema as the test CSV.
+After decompression you should have:
+
+```
+spam_message_train.csv
+spam_message_val.csv
+```
+
+Both files use the same `text` / `label` schema as the test CSV.
 
 ### Enable training
 
@@ -120,10 +126,9 @@ jupyter notebook group4-project.ipynb
 ├── group4-project.ipynb          # Main notebook (self-contained)
 ├── data/
 │   └── spam_message_test.csv     # Required for evaluation
-├── spam_message_train.csv.gz     # Optional — for training
-├── spam_message_val.csv.gz       # Optional — for training
+├── spam_message_train.csv.gz     # Optional — compressed training data
+├── spam_message_val.csv          # Optional — validation data (already CSV)
 ├── spam_message_train.csv        # After decompression
-├── spam_message_val.csv          # After decompression
 ├── plots/                        # Auto-created output directory
 └── roberta-spam/                 # Saved model (after training)
 ```
@@ -158,7 +163,7 @@ jupyter notebook group4-project.ipynb
 
 - **Almeida et al. (2011)** — UCI SMS Spam Collection
 - **Liu et al. (2019)** — RoBERTa: A Robustly Optimized BERT Pretraining Approach
-- **Shenoda (2022)** — [`mshenoda/roberta-spam`](https://huggingface.co/mshenoda/roberta-spam)
+- **Shenoda (2023)** — [`mshenoda/roberta-spam`](https://huggingface.co/mshenoda/roberta-spam)
 
 ---
 
